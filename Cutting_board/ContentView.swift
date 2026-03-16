@@ -8,6 +8,22 @@
 import SwiftUI
 import AppKit
 
+// MARK: - 玻璃/材料背景（macOS 26+ 用 glassEffect，以下用 Material）
+private struct GlassOrMaterialBackground: ViewModifier {
+    let cornerRadius: CGFloat
+    var material: Material = .regularMaterial
+
+    func body(content: Content) -> some View {
+        if #available(macOS 26, *) {
+            content
+                .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+        } else {
+            content
+                .background(material, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        }
+    }
+}
+
 // MARK: - 设计系统
 private enum Layout {
     static let paddingH: CGFloat = 20
@@ -55,7 +71,7 @@ struct ContentView: View {
             .transition(.opacity.combined(with: .scale(scale: 0.98)))
         }
         .frame(minWidth: 380, minHeight: 340, maxHeight: 560)
-        .glassEffect(.regular, in: .rect(cornerRadius: Layout.cornerRadius))
+        .modifier(GlassOrMaterialBackground(cornerRadius: Layout.cornerRadius))
         .overlay(
             RoundedRectangle(cornerRadius: Layout.cornerRadius, style: .continuous)
                 .strokeBorder(.primary.opacity(0.08), lineWidth: 1)
@@ -165,7 +181,7 @@ struct ContentView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, Layout.paddingSearchV)
-        .glassEffect(.regular, in: .rect(cornerRadius: Layout.cornerRadius))
+        .modifier(GlassOrMaterialBackground(cornerRadius: Layout.cornerRadius, material: .ultraThinMaterial))
         .padding(.horizontal, Layout.paddingH)
         .padding(.bottom, 12)
     }
@@ -471,11 +487,21 @@ struct ClipboardRowView: View, Equatable {
     @ViewBuilder
     private var rowBackground: some View {
         if isSelected {
-            Color.clear
-                .glassEffect(.regular.tint(.primary.opacity(0.12)).interactive(), in: .rect(cornerRadius: Layout.cornerRadius))
+            if #available(macOS 26, *) {
+                Color.clear
+                    .glassEffect(.regular.tint(.primary.opacity(0.12)).interactive(), in: .rect(cornerRadius: Layout.cornerRadius))
+            } else {
+                RoundedRectangle(cornerRadius: Layout.cornerRadius, style: .continuous)
+                    .fill(colorScheme == .dark ? Color(white: 0.22) : Color(white: 0.96))
+            }
         } else if isHovered {
-            Color.clear
-                .glassEffect(.regular.interactive(), in: .rect(cornerRadius: Layout.cornerRadius))
+            if #available(macOS 26, *) {
+                Color.clear
+                    .glassEffect(.regular.interactive(), in: .rect(cornerRadius: Layout.cornerRadius))
+            } else {
+                RoundedRectangle(cornerRadius: Layout.cornerRadius, style: .continuous)
+                    .fill(.ultraThinMaterial)
+            }
         } else {
             Color.clear
         }

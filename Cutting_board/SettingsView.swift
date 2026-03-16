@@ -8,6 +8,20 @@
 import SwiftUI
 import AppKit
 
+private struct SettingsGlassOrMaterial: ViewModifier {
+    let cornerRadius: CGFloat
+
+    func body(content: Content) -> some View {
+        if #available(macOS 26, *) {
+            content
+                .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+        } else {
+            content
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        }
+    }
+}
+
 struct SettingsView: View {
     @ObservedObject private var ignoredStore = IgnoredAppsStore.shared
     @Environment(\.dismiss) private var dismiss
@@ -35,7 +49,7 @@ struct SettingsView: View {
             }
         }
         .frame(minWidth: 420, minHeight: 320)
-        .glassEffect(.regular, in: .rect(cornerRadius: 12))
+        .modifier(SettingsGlassOrMaterial(cornerRadius: 12))
     }
 
     private var ignoredAppsSection: some View {
@@ -67,7 +81,7 @@ struct SettingsView: View {
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 10)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 8))
+                    .modifier(SettingsGlassOrMaterial(cornerRadius: 8))
 
                     if bundleID != ignoredStore.bundleIDs.last {
                         Spacer().frame(height: 8)
