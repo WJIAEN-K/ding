@@ -1,30 +1,31 @@
 # Cutting_board - 剪贴板增强工具
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2015.0+-blue)](https://developer.apple.com/macos/)
-[![Swift](https://img.shields.io/badge/Swift-5.9-orange)](https://swift.org)
+[![Swift](https://img.shields.io/badge/Swift-5.0-orange)](https://swift.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
 **Cutting_board** 是一款 macOS 菜单栏剪贴板增强工具，支持全局快捷键、历史管理、加密存储与应用忽略策略。
 
-![macOS 版本要求](https://img.shields.io/badge/macOS-26.1+-lightgrey)
 ![Xcode](https://img.shields.io/badge/Xcode-16.0+-blue)
 
 ## ✨ 功能特性
 
 ### 🚀 核心功能
-- **全局快捷键唤起** - `⌘P` 快速打开剪贴板面板，无需辅助功能权限
+- **全局快捷键唤起** - `⌘P` 快速打开/关闭剪贴板面板，无需辅助功能权限
 - **实时监控** - 自动记录文本和图片复制历史（每 0.5 秒轮询）
 - **智能管理** - 支持搜索、备注、置顶（钉住）、清空未置顶项
+- **编辑内容** - 支持直接编辑文本类剪贴板条目的内容
 - **数据安全** - AES-GCM 加密存储，密钥存于 Keychain
 - **应用忽略** - 可设置不记录特定应用的复制内容
 - **双击粘贴** - 快速将历史记录粘贴到当前应用
+- **历史容量** - 最多保存 999 条记录（钉住项永久保留）
 
 ### 🎨 界面设计
-- **现代 SwiftUI** - 流畅的玻璃材质视觉效果
+- **现代 SwiftUI** - macOS 26+ Liquid Glass 风格，macOS 15–25 毛玻璃材质
 - **无障碍支持** - 完整的 VoiceOver 标签和提示
 - **键盘导航** - 上下箭头选择，回车粘贴，Esc 关闭
-- **右键菜单** - 编辑备注、删除条目
+- **右键菜单** - 编辑内容、编辑备注、删除条目
 - **自适应布局** - 支持动态字体和减少动画选项
 
 ## 📸 截图预览
@@ -74,6 +75,7 @@ open Cutting_board.xcodeproj
 | `⌘Q` | 退出应用 |
 
 ### 高级功能
+- **编辑内容**：点击铅笔图标或右键 → "编辑内容"，修改文本类剪贴板内容
 - **添加备注**：右键点击条目 → "编辑备注"，便于搜索
 - **置顶条目**：点击图钉图标，置顶后不会被清理
 - **忽略应用**：设置页添加不想记录的应用（如密码管理器）
@@ -82,9 +84,9 @@ open Cutting_board.xcodeproj
 ## 🏗️ 技术架构
 
 ### 系统要求
-- **macOS**: 26.1 (Sequoia) 或更高版本
+- **macOS**: 15.0 (Sequoia) 或更高版本
 - **Xcode**: 16.0+
-- **Swift**: 5.9+
+- **Swift**: 5.0+
 
 ### 核心技术栈
 - **SwiftUI + AppKit** - 混合开发，兼顾声明式 UI 与原生能力
@@ -92,6 +94,7 @@ open Cutting_board.xcodeproj
 - **CryptoKit** - AES-GCM 加密算法
 - **Security Framework** - Keychain 密钥管理
 - **Combine** - 响应式数据流
+- **Liquid Glass** - macOS 26+ 原生玻璃效果，低版本自动降级为 Material
 
 ### 项目结构
 ```
