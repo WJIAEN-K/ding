@@ -168,8 +168,10 @@ open Cutting_board.xcodeproj
 
 <div align="center">
 
-**⭐ 如果这个项目对你有帮助，请给一个 Star 支持！** 
+**⭐ 如果这个项目对你有帮助，请给一个 Star 和赞赏支持！** 
 
 Made with ❤️ by WJIAEN-K
 
 </div>
+
+![赞赏码](./screenshots/20260316-194712.png)
