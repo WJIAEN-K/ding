@@ -102,7 +102,11 @@ struct SettingsView: View {
     }
 }
 
-#Preview {
-    SettingsView()
-        .frame(width: 420, height: 400)
+#if DEBUG
+struct SettingsView_Previews: PreviewProvider {
+    static var previews: some View {
+        SettingsView()
+            .frame(width: 420, height: 400)
+    }
 }
+#endif

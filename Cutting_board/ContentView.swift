@@ -355,8 +355,7 @@ struct ContentView: View {
     }
 
     private func pasteItem(_ item: ClipboardItem) {
-        store.copyToPasteboard(item)
-        closePanel()
+        AppDelegate.shared?.pasteItemToTargetApplication(item)
     }
 
     private func closePanel() {
@@ -583,7 +582,11 @@ extension NSImage {
     }
 }
 
-#Preview {
-    ContentView()
-        .frame(width: 380, height: 400)
+#if DEBUG
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+            .frame(width: 380, height: 400)
+    }
 }
+#endif

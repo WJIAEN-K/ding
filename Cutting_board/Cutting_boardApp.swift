@@ -6,6 +6,7 @@
 //
 
 import AppKit
+import ApplicationServices
 import SwiftUI
 
 @main
@@ -37,6 +38,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// 剪贴板面板窗口（由 AppDelegate 在启动时用 AppKit 创建，不依赖 SwiftUI WindowGroup）
     private var panelWindow: NSWindow?
+    /// 唤起面板前的前台应用，用于在选择历史后自动回贴
+    private var pasteTargetApplication: NSRunningApplication?
 
     override init() {
         super.init()
@@ -101,6 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func showClipboardPanel() {
         createPanelWindowIfNeeded()
         guard let w = panelWindow else { return }
+        capturePasteTargetApplication()
         NSApp.activate(ignoringOtherApps: true)
         w.makeKeyAndOrderFront(nil)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak w] in
@@ -139,5 +143,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else {
             showClipboardPanel()
         }
+    }
+
+    /// 将历史写回系统剪贴板，并尝试自动切回原应用执行粘贴
+    func pasteItemToTargetApplication(_ item: ClipboardItem) {
+        ClipboardStore.shared.copyToPasteboard(item)
+        panelWindow?.orderOut(nil)
+
+        guard let targetApplication = pasteTargetApplication else { return }
+        pasteTargetApplication = nil
+
+        targetApplication.activate()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
+            Self.postCommandVIfPermitted()
+        }
+    }
+
+    private func capturePasteTargetApplication() {
+        guard let frontmostApplication = NSWorkspace.shared.frontmostApplication else { return }
+        guard frontmostApplication.bundleIdentifier != Bundle.main.bundleIdentifier else { return }
+        pasteTargetApplication = frontmostApplication
+    }
+
+    private static func postCommandVIfPermitted() {
+        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+        guard AXIsProcessTrustedWithOptions(options) else { return }
+        let keyCodeV: CGKeyCode = 9
+        guard let source = CGEventSource(stateID: .combinedSessionState),
+              let keyDown = CGEvent(keyboardEventSource: source, virtualKey: keyCodeV, keyDown: true),
+              let keyUp = CGEvent(keyboardEventSource: source, virtualKey: keyCodeV, keyDown: false) else {
+            return
+        }
+        keyDown.flags = .maskCommand
+        keyUp.flags = .maskCommand
+        keyDown.post(tap: .cghidEventTap)
+        keyUp.post(tap: .cghidEventTap)
     }
 }
