@@ -49,8 +49,9 @@ xcshareddata/swiftpm/
 .swiftenv-version
 
 # IDE
+.qoder/
 .idea/
-.vscode/settings.json
+.vscode/
 
 # 测试覆盖率
 coverage/

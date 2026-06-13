@@ -1,6 +1,6 @@
 //
 //  ClipboardCrypto.swift
-//  Cutting_board
+//  ding
 //
 //  剪贴板历史文件加密：Keychain 存密钥 + AES-GCM 加密，防止其他软件读取
 //
@@ -9,7 +9,8 @@ import CryptoKit
 import Foundation
 import Security
 
-private let keychainService = "WJIAEN.Cutting-board.clipboard"
+private let keychainService = "WJIAEN.ding.clipboard"
+private let legacyKeychainService = "WJIAEN.Cutting-board.clipboard"
 private let keychainAccount = "history-key"
 private let magicHeader = "CB1".data(using: .utf8)! // 加密文件头，用于区分明文历史
 
@@ -19,7 +20,7 @@ struct ClipboardCrypto {
     private init() {}
 
     private var key: SymmetricKey {
-        if let data = loadKeyFromKeychain() {
+        if let data = loadKeyFromKeychain(service: keychainService) ?? loadKeyFromKeychain(service: legacyKeychainService) {
             return SymmetricKey(data: data)
         }
         var keyData = Data(count: 32)
@@ -45,10 +46,10 @@ struct ClipboardCrypto {
         return try AES.GCM.open(sealedBox, using: key)
     }
 
-    private func loadKeyFromKeychain() -> Data? {
+    private func loadKeyFromKeychain(service: String) -> Data? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
+            kSecAttrService as String: service,
             kSecAttrAccount as String: keychainAccount,
             kSecReturnData as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne

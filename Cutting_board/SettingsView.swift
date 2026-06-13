@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  Cutting_board
+//  ding
 //
 //  设置页：忽略应用程序等
 //

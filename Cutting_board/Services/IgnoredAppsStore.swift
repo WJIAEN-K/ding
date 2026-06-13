@@ -1,6 +1,6 @@
 //
 //  IgnoredAppsStore.swift
-//  Cutting_board
+//  ding
 //
 //  忽略应用程序列表：不保存从这些应用复制的内容
 //
@@ -11,7 +11,8 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-private let userDefaultsKey = "Cutting_board.ignoredBundleIDs"
+private let userDefaultsKey = "ding.ignoredBundleIDs"
+private let legacyUserDefaultsKey = "Cutting_board.ignoredBundleIDs"
 
 final class IgnoredAppsStore: ObservableObject {
     static let shared = IgnoredAppsStore()
@@ -21,7 +22,10 @@ final class IgnoredAppsStore: ObservableObject {
     }
 
     private init() {
-        bundleIDs = UserDefaults.standard.stringArray(forKey: userDefaultsKey) ?? []
+        let defaults = UserDefaults.standard
+        bundleIDs = defaults.stringArray(forKey: userDefaultsKey)
+            ?? defaults.stringArray(forKey: legacyUserDefaultsKey)
+            ?? []
     }
 
     func add(bundleID: String) {

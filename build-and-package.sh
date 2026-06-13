@@ -1,5 +1,5 @@
 #!/bin/bash
-# 构建并打包 ding（剪贴板）应用
+# 构建并打包 ding 应用
 # 因 Xcode 签名对扩展属性敏感，构建后需先清除 xattr 再签名、打包
 
 set -e
@@ -9,7 +9,7 @@ APP="$BUILD_DIR/Build/Products/Release/ding.app"
 ZIP=ding-mac.zip
 
 echo "→ 正在构建 Release..."
-xcodebuild -scheme Cutting_board -configuration Release -derivedDataPath "$BUILD_DIR" build || true
+xcodebuild -scheme ding -configuration Release -derivedDataPath "$BUILD_DIR" build
 
 if [[ ! -d "$APP" ]]; then
   echo "错误：未找到 $APP，请检查构建是否完成。"

@@ -1,6 +1,6 @@
 //
-//  Cutting_boardApp.swift
-//  Cutting_board
+//  dingApp.swift
+//  ding
 //
 //  Created by WJIAEN on 2026/2/2.
 //
@@ -10,7 +10,7 @@ import ApplicationServices
 import SwiftUI
 
 @main
-struct Cutting_boardApp: App {
+struct dingApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {

@@ -1,6 +1,6 @@
 # 更新日志 (CHANGELOG)
 
-本文档记录 Cutting_board 项目的所有重要变更。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+本文档记录 ding 项目的所有重要变更。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
 ## [未发布]
 
@@ -86,7 +86,7 @@
 
 感谢所有为这个项目做出贡献的开发者！
 
-完整贡献者名单请参阅：[GitHub Contributors](https://github.com/WJIAEN/Cutting_board/graphs/contributors)
+完整贡献者名单请参阅：[GitHub Contributors](https://github.com/WJIAEN-K/ding/graphs/contributors)
 
 ---
 

@@ -1,6 +1,6 @@
 # 贡献指南
 
-欢迎参与 Cutting_board 项目的开发！本文档将帮助你了解如何贡献代码。
+欢迎参与 ding 项目的开发！本文档将帮助你了解如何贡献代码。
 
 ## 📋 目录
 
@@ -19,7 +19,7 @@
 ## 我能贡献什么
 
 ### 1. 报告问题
-发现 Bug 或有功能建议？请创建 [Issue](https://github.com/WJIAEN/Cutting_board/issues)：
+发现 Bug 或有功能建议？请创建 [Issue](https://github.com/WJIAEN-K/ding/issues)：
 - **Bug 报告**：包含复现步骤、预期行为、实际行为、系统版本
 - **功能建议**：描述使用场景、期望功能、可能的实现方案
 
@@ -50,24 +50,24 @@
 # 在 GitHub 上点击 Fork 按钮
 
 # 2. 克隆仓库
-git clone https://github.com/YOUR_USERNAME/Cutting_board.git
-cd Cutting_board
+git clone https://github.com/YOUR_USERNAME/ding.git
+cd ding
 
 # 3. 打开 Xcode 项目
-open Cutting_board.xcodeproj
+open ding.xcodeproj
 
 # 4. 运行项目
-# 在 Xcode 中选择 Cutting_board scheme，按 ⌘R 运行
+# 在 Xcode 中选择 ding scheme，按 ⌘R 运行
 ```
 
 ### 构建与测试
 
 ```bash
 # Debug 构建
-xcodebuild -scheme Cutting_board -configuration Debug build
+xcodebuild -scheme ding -configuration Debug build
 
 # Release 构建
-xcodebuild -scheme Cutting_board -configuration Release build
+xcodebuild -scheme ding -configuration Release build
 
 # 打包应用
 ./build-and-package.sh
@@ -195,7 +195,7 @@ git commit -m "feat: add your feature description"
 ### 3. 同步上游
 ```bash
 # 添加 upstream remote
-git remote add upstream https://github.com/WJIAEN/Cutting_board.git
+git remote add upstream https://github.com/WJIAEN-K/ding.git
 
 # 同步最新代码
 git fetch upstream
@@ -377,4 +377,4 @@ A: 当然可以！文档改进、Bug 报告、功能建议都是宝贵的贡献�
 
 ---
 
-**第一次贡献？** 可以从标注为 [`good first issue`](https://github.com/WJIAEN/Cutting_board/labels/good%20first%20issue) 的 Issue 开始！
+**第一次贡献？** 可以从标注为 [`good first issue`](https://github.com/WJIAEN-K/ding/labels/good%20first%20issue) 的 Issue 开始！

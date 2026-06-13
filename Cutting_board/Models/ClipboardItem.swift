@@ -1,6 +1,6 @@
 //
 //  ClipboardItem.swift
-//  Cutting_board
+//  ding
 //
 //  剪贴板历史条目模型
 //

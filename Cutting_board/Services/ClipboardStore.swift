@@ -1,6 +1,6 @@
 //
 //  ClipboardStore.swift
-//  Cutting_board
+//  ding
 //
 //  剪贴板监控与历史本地存储
 //
@@ -13,6 +13,10 @@ import SwiftUI
 /// 剪贴板历史存储与监控
 final class ClipboardStore: ObservableObject {
     static let shared = ClipboardStore()
+    private static let storageDirectoryName = "ding"
+    private static let legacyStorageDirectoryName = "Cutting_board"
+    private static let ignoredBundleIDsKey = "ding.ignoredBundleIDs"
+    private static let legacyIgnoredBundleIDsKey = "Cutting_board.ignoredBundleIDs"
 
     /// 历史记录（最新在前）
     @Published private(set) var items: [ClipboardItem] = []
@@ -26,11 +30,11 @@ final class ClipboardStore: ObservableObject {
     private var lastChangeCount: Int = -1
     private var timer: Timer?
     private let storageURL: URL
-    private let queue = DispatchQueue(label: "Cutting_board.storage", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "ding.storage", qos: .userInitiated)
 
     private init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = support.appendingPathComponent("Cutting_board", isDirectory: true)
+        let dir = Self.resolveStorageDirectory(baseURL: support)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         storageURL = dir.appendingPathComponent("history.json", isDirectory: false)
         loadFromDisk()
@@ -59,12 +63,27 @@ final class ClipboardStore: ObservableObject {
         captureCurrentContent()
     }
 
-    private static let ignoredBundleIDsKey = "Cutting_board.ignoredBundleIDs"
+    private static func resolveStorageDirectory(baseURL: URL) -> URL {
+        let newDirectory = baseURL.appendingPathComponent(storageDirectoryName, isDirectory: true)
+        let legacyDirectory = baseURL.appendingPathComponent(legacyStorageDirectoryName, isDirectory: true)
+        if !FileManager.default.fileExists(atPath: newDirectory.path),
+           FileManager.default.fileExists(atPath: legacyDirectory.path) {
+            return legacyDirectory
+        }
+        return newDirectory
+    }
+
+    private static func ignoredBundleIDs() -> [String] {
+        let defaults = UserDefaults.standard
+        return defaults.stringArray(forKey: ignoredBundleIDsKey)
+            ?? defaults.stringArray(forKey: legacyIgnoredBundleIDsKey)
+            ?? []
+    }
 
     /// 将当前系统剪贴板内容加入历史
     private func captureCurrentContent() {
         if let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
-           (UserDefaults.standard.stringArray(forKey: Self.ignoredBundleIDsKey) ?? []).contains(front) {
+           Self.ignoredBundleIDs().contains(front) {
             return
         }
         // 优先尝试图片

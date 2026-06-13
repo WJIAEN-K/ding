@@ -1,11 +1,11 @@
-# Cutting_board - 剪贴板增强工具
+# ding - 剪贴板增强工具
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2015.0+-blue)](https://developer.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-5.0-orange)](https://swift.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
-**Cutting_board** 是一款 macOS 菜单栏剪贴板增强工具，支持全局快捷键、历史管理、加密存储与应用忽略策略。
+**ding** 是一款 macOS 菜单栏剪贴板增强工具，支持全局快捷键、历史管理、加密存储与应用忽略策略。
 
 ![Xcode](https://img.shields.io/badge/Xcode-16.0+-blue)
 
@@ -39,18 +39,18 @@
 ## 📦 安装方式
 
 ### 方法一：下载预编译版本
-1. 从 [Releases](https://github.com/WJIAEN-K/Cutting_board/releases) 下载最新版 `ding-1.0.0-arm64.zip`
+1. 从 [Releases](https://github.com/WJIAEN-K/ding/releases) 下载最新版 `ding-1.0.0-arm64.zip`
 2. 解压后将 `ding.app` 拖入 `/Applications` 文件夹
 3. 在菜单栏点击图标或按 `⌘P` 使用
 
 ### 方法二：从源码构建
 ```bash
 # 克隆仓库
-git clone https://github.com/WJIAEN-K/Cutting_board.git
-cd Cutting_board
+git clone https://github.com/WJIAEN-K/ding.git
+cd ding
 
 # 使用 Xcode 构建
-open Cutting_board.xcodeproj
+open ding.xcodeproj
 
 # 或使用命令行构建
 ./build-and-package.sh
@@ -99,7 +99,7 @@ open Cutting_board.xcodeproj
 
 ### 项目结构
 ```
-Cutting_board/
+ding/
 ├── Models/
 │   └── ClipboardItem.swift      # 数据模型
 ├── Services/
@@ -109,7 +109,7 @@ Cutting_board/
 │   └── IgnoredAppsStore.swift   # 忽略应用管理
 ├── ContentView.swift             # 主界面
 ├── SettingsView.swift            # 设置页
-└── Cutting_boardApp.swift        # 应用入口
+└── dingApp.swift                 # 应用入口
 ```
 
 详细文档请参阅 [.qoder/repowiki/zh/content/](.qoder/repowiki/zh/content/)
@@ -128,11 +128,11 @@ Cutting_board/
 ### 开发环境搭建
 ```bash
 # 克隆项目
-git clone https://github.com/WJIAEN-K/Cutting_board.git
-cd Cutting_board
+git clone https://github.com/WJIAEN-K/ding.git
+cd ding
 
 # 打开 Xcode 项目
-open Cutting_board.xcodeproj
+open ding.xcodeproj
 ```
 
 ### 提交流程
@@ -162,8 +162,8 @@ open Cutting_board.xcodeproj
 ## 📬 联系方式
 
 - **作者**: WJIAEN-K
-- **项目地址**: https://github.com/WJIAEN-K/Cutting_board
-- **问题反馈**: https://github.com/WJIAEN-K/Cutting_board/issues
+- **项目地址**: https://github.com/WJIAEN-K/ding
+- **问题反馈**: https://github.com/WJIAEN-K/ding/issues
 
 ---
 

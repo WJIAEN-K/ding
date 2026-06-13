@@ -1,6 +1,6 @@
 //
 //  HotKeyService.swift
-//  Cutting_board
+//  ding
 //
 //  全局快捷键 Command+P 调起剪贴板面板（Carbon API，有无焦点均可、无需辅助功能）
 //
